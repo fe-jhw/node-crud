@@ -1,0 +1,150 @@
+/* 모니터링 대시보드 스타일 */
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  background: white; 
+  border-radius: 15px; 
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.header { 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white; 
+  padding: 30px; 
+  text-align: center; 
+}
+
+.header h1 { 
+  font-size: 2.5em; 
+  margin-bottom: 10px; 
+}
+
+.header p { 
+  font-size: 1.2em; 
+  opacity: 0.9; 
+}
+
+.metrics-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+  gap: 20px; 
+  padding: 30px; 
+}
+
+.metric-card { 
+  background: #f8f9fa; 
+  border-radius: 10px; 
+  padding: 25px; 
+  border-left: 5px solid #667eea;
+  transition: transform 0.3s ease;
+}
+
+.metric-card:hover { 
+  transform: translateY(-5px); 
+}
+
+.metric-title { 
+  font-size: 1.3em; 
+  font-weight: bold; 
+  color: #333; 
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.metric-title::before {
+  content: "📊";
+  margin-right: 10px;
+}
+
+.metric-value { 
+  font-size: 2em; 
+  font-weight: bold; 
+  color: #667eea; 
+  margin-bottom: 10px; 
+}
+
+.metric-detail { 
+  color: #666; 
+  font-size: 0.9em; 
+  line-height: 1.4; 
+}
+
+.metric-detail small {
+  color: #999;
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+.status-healthy { 
+  color: #28a745; 
+}
+
+.status-warning { 
+  color: #ffc107; 
+}
+
+.status-critical { 
+  color: #dc3545; 
+}
+
+.refresh-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-size: 1.1em;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+  background: #5a6fd8;
+  transform: translateY(-2px);
+}
+
+.last-updated {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2em;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  
+  .refresh-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    font-size: 1em;
+  }
+}
