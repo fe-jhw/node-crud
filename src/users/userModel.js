@@ -80,17 +80,41 @@ const COLLECTION_NAME = 'users'
 const createIndexes = async (db) => {
   const collection = db.collection(COLLECTION_NAME)
 
-  // 이메일 고유 인덱스
-  await collection.createIndex({ email: 1 }, { unique: true })
+  try {
+    // 이메일 고유 인덱스
+    await collection.createIndex({ email: 1 }, { unique: true })
+  } catch (error) {
+    if (error.code !== 86) { // IndexKeySpecsConflict가 아닌 경우만 에러 처리
+      throw error
+    }
+  }
 
-  // 사용자명 고유 인덱스 (선택사항)
-  await collection.createIndex({ username: 1 }, { unique: true, sparse: true })
+  try {
+    // 사용자명 고유 인덱스 (선택사항)
+    await collection.createIndex({ username: 1 }, { unique: true, sparse: true })
+  } catch (error) {
+    if (error.code !== 86) { // IndexKeySpecsConflict가 아닌 경우만 에러 처리
+      throw error
+    }
+  }
 
-  // 계정 잠금 관련 인덱스
-  await collection.createIndex({ lockUntil: 1 })
+  try {
+    // 계정 잠금 관련 인덱스
+    await collection.createIndex({ lockUntil: 1 })
+  } catch (error) {
+    if (error.code !== 86) { // IndexKeySpecsConflict가 아닌 경우만 에러 처리
+      throw error
+    }
+  }
 
-  // 마지막 로그인 시간 인덱스
-  await collection.createIndex({ lastLogin: 1 })
+  try {
+    // 마지막 로그인 시간 인덱스
+    await collection.createIndex({ lastLogin: 1 })
+  } catch (error) {
+    if (error.code !== 86) { // IndexKeySpecsConflict가 아닌 경우만 에러 처리
+      throw error
+    }
+  }
 
   console.log('User collection indexes created successfully')
 }

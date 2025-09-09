@@ -4,13 +4,16 @@ services:
     build: .
     ports:
       - "3000:3000"
+    env_file:
+      - docker.env
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - MONGODB_URI=mongodb://mongo:27017/node-crud
+      - MONGODB_URI=mongodb://app-user:app-password@mongo:27017/node-crud
       - SESSION_SECRET=your-super-secret-session-key-change-in-production
     depends_on:
-      - mongo
+      mongo:
+        condition: service_healthy
     restart: unless-stopped
     networks:
       - app-network
@@ -19,7 +22,7 @@ services:
   mongo:
     image: mongo:7.0
     ports:
-      - "27017:27017"
+      - "27018:27017"
     environment:
       - MONGO_INITDB_ROOT_USERNAME=admin
       - MONGO_INITDB_ROOT_PASSWORD=password123
