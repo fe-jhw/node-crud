@@ -25,6 +25,7 @@ module.exports = {
     'import/extensions': 'off',
     'max-len': ['error', { code: 120 }],
     'no-param-reassign': ['error', { props: false }],
-    'no-multi-spaces': 'off'
+    'no-multi-spaces': 'off',
+    'no-unused-vars': 'warn'
   }
 }
