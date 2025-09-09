@@ -20,6 +20,7 @@ Express.js와 MongoDB를 사용한 RESTful API 서버입니다.
 - **Documentation**: Swagger/OpenAPI
 - **Logging**: Winston
 - **Monitoring**: 실시간 시스템 메트릭, 헬스체크
+- **Containerization**: Docker, Docker Compose
 
 ## 📦 프로젝트 구조
 
@@ -58,6 +59,8 @@ npm run test:coverage
 
 ## 🚀 시작하기
 
+### 로컬 개발 환경
+
 ```bash
 # 의존성 설치
 npm install
@@ -72,6 +75,30 @@ npm run dev
 npm run build
 npm start
 ```
+
+### Docker 환경 (권장)
+
+```bash
+# 전체 스택 실행 (MongoDB + API 서버 + Mongo Express)
+docker-compose up -d
+
+# 개별 서비스 실행
+docker-compose up mongo -d    # MongoDB만
+docker-compose up app -d      # API 서버만
+
+# 로그 확인
+docker-compose logs -f app
+docker-compose logs -f mongo
+
+# 서비스 중지
+docker-compose down
+```
+
+### 접속 URL
+- **API 서버**: http://localhost:3000
+- **API 문서**: http://localhost:3000/api-docs
+- **모니터링 대시보드**: http://localhost:3000/api/dashboard
+- **MongoDB Express**: http://localhost:8081 (admin/admin123)
 
 ## 📚 API 문서
 
@@ -129,6 +156,29 @@ http://localhost:3000/api/metrics     # JSON 메트릭
 http://localhost:3000/api/dashboard   # 실시간 대시보드
 ```
 
+## 🐳 Docker 설정
+
+### 서비스 구성
+- **app**: Node.js API 서버 (포트 3000)
+- **mongo**: MongoDB 7.0 (포트 27017) 
+- **mongo-express**: DB 관리 UI (포트 8081)
+
+### 자동 초기화
+- **데이터베이스**: `node-crud` 자동 생성
+- **컬렉션**: `users`, `products`, `carts` 자동 생성
+- **인덱스**: 성능 최적화를 위한 인덱스 자동 설정
+- **초기 데이터**: 샘플 상품 2개 자동 삽입
+- **사용자 계정**: `app-user` 애플리케이션 계정 생성
+
+### 환경 변수
+```bash
+# docker.env 파일에서 설정
+NODE_ENV=production
+PORT=3000
+MONGODB_URI=mongodb://app-user:app-password@mongo:27017/node-crud
+SESSION_SECRET=your-secret-key
+```
+
 ## 🎯 개발 후기
 
 Express.js + MongoDB로 CRUD 서버를 구축했습니다. 
@@ -137,5 +187,8 @@ Spring Boot에 비해 어노테이션 지원이 적지만,
 
 **특히 모니터링 시스템**을 통해 실시간으로 서버 상태를 
 확인할 수 있어 프로덕션 환경에서도 안정적으로 운영 가능합니다.
+
+**Docker 컨테이너화**로 개발/배포 환경을 통일하여 
+어디서든 동일한 환경에서 실행할 수 있습니다.
 
 **다음 목표**: Nest.js로 어노테이션 기반 서버 구축
